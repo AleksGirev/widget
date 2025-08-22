@@ -3,18 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@drawable/widget_background"
-    android:gravity="center">
+    android:gravity="center"
+    android:background="@android:color/transparent">
 
     <TextView
-        android:id="@+id/widget_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Привет, E-code!"
-        android:textSize="18sp"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:gravity="center" />
+        android:text="Загрузка..."
+        android:textColor="@android:color/white"
+        android:textSize="14sp" />
 
 </LinearLayout> 
