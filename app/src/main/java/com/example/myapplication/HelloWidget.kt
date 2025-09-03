@@ -52,10 +52,10 @@ class HelloWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         CoroutineScope(Dispatchers.IO).launch {
             while (true) {
-                delay(1000) // Обновление каждую секунду
+                delay(150) // Медленнее для предотвращения мерцания
                 updateAppWidgetState(context, id) { prefs ->
                     val state = prefs[widgetAnimationStateValueKey] ?: 0
-                    val currentState = (state + 1) % 3
+                    val currentState = (state + 1) % 60 // Много состояний для плавности
                     prefs[widgetAnimationStateValueKey] = currentState
                 }
                 this@HelloWidget.update(context, id)
@@ -64,90 +64,72 @@ class HelloWidget : GlanceAppWidget() {
         provideContent {
             GlanceTheme {
                 val preferences = currentState<Preferences>()
-//                LaunchedEffect(Unit) {
-//
-//                }
                 val animationState = preferences[widgetAnimationStateValueKey] ?: 0
-                Box(modifier = GlanceModifier.fillMaxSize()
-                    .background(
-                        ColorProvider(Color.White)
-                    )) {
-                    Column(
-                        GlanceModifier.fillMaxSize().padding(4.dp)
-                    ) {
-                        Box(
-                            modifier = GlanceModifier.height(120.dp).fillMaxWidth()
-                                .background(
-                                    when (animationState) {
-                                        0 -> ColorProvider(Color.Red)
-                                        else -> ColorProvider(Color.Gray)
-                                    }
-                                )
-                        ) {}
-                        Box(
-                            modifier = GlanceModifier.height(2.dp).fillMaxWidth()
-                                .background(
-                                    ColorProvider(Color.White)
-                                )
-                        ) {}
-                        Box(
-                            modifier = GlanceModifier.height(120.dp).fillMaxWidth()
-                                .background(
-                                    when (animationState) {
-                                        1 -> ColorProvider(Color.Yellow)
-                                        else -> ColorProvider(Color.Gray)
-                                    }
-                                )
-                        ) {}
-                        Box(
-                            modifier = GlanceModifier.height(2.dp).fillMaxWidth()
-                                .background(
-                                    ColorProvider(Color.White)
-                                )
-                        ) {}
-                        Box(
-                            modifier = GlanceModifier.height(120.dp).fillMaxWidth()
-                                .background(
-                                    when (animationState) {
-                                        0, 1 -> ColorProvider(Color.Gray)
-                                        else -> ColorProvider(Color.Green)
-                                    }
-                                )
-                        ) {}
 
+                // Базовые цвета для интерполяции
+                val baseColors = listOf(
+                    Color(0xFFE91E63), // Розовый
+                    Color(0xFF9C27B0), // Фиолетовый
+                    Color(0xFF673AB7), // Темно-фиолетовый
+                    Color(0xFF3F51B5), // Индиго
+                    Color(0xFF2196F3), // Синий
+                    Color(0xFF03A9F4), // Голубой
+                    Color(0xFF00BCD4), // Циан
+                    Color(0xFF009688), // Бирюзовый
+                    Color(0xFF4CAF50), // Зеленый
+                    Color(0xFF8BC34A), // Светло-зеленый
+                    Color(0xFFCDDC39), // Лайм
+                    Color(0xFFFFEB3B), // Желтый
+                    Color(0xFFFF9800), // Оранжевый
+                    Color(0xFFFF5722), // Красно-оранжевый
+                    Color(0xFFE91E63)  // Возврат к розовому для замыкания цикла
+                )
+
+                // Создаем интерполированные цвета между базовыми
+                val interpolatedColors = mutableListOf<Color>()
+                for (i in 0 until baseColors.size - 1) {
+                    val color1 = baseColors[i]
+                    val color2 = baseColors[i + 1]
+
+                    // Создаем 5 промежуточных цветов между каждыми двумя базовыми
+                    for (step in 0..4) {
+                        val ratio = step / 4f
+                        val interpolatedColor = Color(
+                            red = lerp(color1.red, color2.red, ratio),
+                            green = lerp(color1.green, color2.green, ratio),
+                            blue = lerp(color1.blue, color2.blue, ratio),
+                            alpha = 1f
+                        )
+                        interpolatedColors.add(interpolatedColor)
                     }
                 }
-//                val size = LocalSize.current
-//                Column(
-//                    modifier = GlanceModifier
-//                        .fillMaxSize()
-//                        .background(ImageProvider(R.drawable.purple_gradient)),
-//                    horizontalAlignment = Alignment.CenterHorizontally,
-//                    verticalAlignment = Alignment.CenterVertically
-//                ) {
-//                    Text(
-//                        text = "Привет, E-code!",
-//                        style = TextStyle(
-//                            fontSize = 24.sp,
-//                            color = ColorProvider(Color.White)
-//                        )
-//                    )
-//                    if(size.width >= BIG.width && size.height >= MEDIUM.height) {
-//                        Text(
-//                            modifier = GlanceModifier.padding(vertical = 12.dp),
-//                            text = "Мы очень рады всех вас видеть!",
-//                            style = TextStyle(
-//                                fontSize =24.sp,
-//                                color = ColorProvider(Color.White)
-//                            )
-//                        )
-//                    }
-//                }
+
+                val currentColor = interpolatedColors[animationState % interpolatedColors.size]
+
+                Box(
+                    modifier = GlanceModifier
+                        .height(120.dp)
+                        .fillMaxWidth()
+                        .background(ColorProvider(currentColor))
+                        .padding(16.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "Привет, E-code!",
+                        style = TextStyle(
+                            fontSize = 18.sp,
+                            color = ColorProvider(Color.White)
+                        )
+                    )
+                }
             }
         }
     }
-}
-//}
+
+    // Функция для линейной интерполяции цветов
+    private fun lerp(start: Float, end: Float, ratio: Float): Float {
+        return start + (end - start) * ratio
+    }
 
     val widgetAnimationStateValueKey = intPreferencesKey("animation")
 //val widgetCurrentOperationKey = stringPreferencesKey("operation")
@@ -156,3 +138,4 @@ class HelloWidget : GlanceAppWidget() {
     class HelloWidgetReceiver : GlanceAppWidgetReceiver() {
         override val glanceAppWidget: GlanceAppWidget = HelloWidget()
     }
+}
