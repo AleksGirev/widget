@@ -48,16 +48,6 @@ import kotlinx.coroutines.withContext
 
 class CalculatorWidget : GlanceAppWidget() {
 
-    companion object {
-        private val SMALL = DpSize(130.dp, 130.dp)
-        private val MEDIUM = DpSize(195.dp, 195.dp)
-        private val BIG = DpSize(325.dp, 325.dp)
-    }
-
-    override val sizeMode = SizeMode.Responsive(
-        setOf(SMALL, MEDIUM, BIG)
-    )
-
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
             GlanceTheme {
@@ -95,432 +85,227 @@ class CalculatorWidget : GlanceAppWidget() {
                     Spacer(modifier = GlanceModifier.height(10.dp))
 
                     // Кнопки калькулятора
-                    if (size.width >= MEDIUM.width) {
-                        // Первый ряд кнопок
-                        Row(
-                            modifier = GlanceModifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                    // Первый ряд кнопок
+                    Row(
+                        modifier = GlanceModifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress7Button>()),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки 7 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "7",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                            Text(
+                                text = "7",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки 8 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "8",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки 9 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "9",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки ÷ */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "÷",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
+                            )
                         }
 
-                        Spacer(modifier = GlanceModifier.height(5.dp))
+                        Spacer(modifier = GlanceModifier.width(5.dp))
 
-                        // Второй ряд кнопок
-                        Row(
-                            modifier = GlanceModifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress8Button>()),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPress4Button>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "4",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                            Text(
+                                text = "8",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPress5Button>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "5",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки 6 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "6",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки × */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "×",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
+                            )
                         }
 
-                        Spacer(modifier = GlanceModifier.height(5.dp))
+                        Spacer(modifier = GlanceModifier.width(5.dp))
 
-                        // Третий ряд кнопок
-                        Row(
-                            modifier = GlanceModifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress9Button>()),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPress1Button>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "1",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                            Text(
+                                text = "9",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPress2Button>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "2",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPress3Button>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "3",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки - */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "-",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
+                            )
                         }
 
-                        Spacer(modifier = GlanceModifier.height(5.dp))
+                        Spacer(modifier = GlanceModifier.width(5.dp))
+                    }
 
-                        // Четвертый ряд кнопок
-                        Row(
-                            modifier = GlanceModifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                    Spacer(modifier = GlanceModifier.height(5.dp))
+
+                    // Второй ряд кнопок
+                    Row(
+                        modifier = GlanceModifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress4Button>()),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки 0 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "0",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                            Text(
+                                text = "4",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable { /* Логика кнопки . */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = ".",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPressEqualsButton>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "=",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(5.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(10.dp)
-                                    .clickable(onClick = actionRunCallback<CalculatorPressPlusButton>()),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "+",
-                                    style = TextStyle(
-                                        fontSize = 21.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-                        }
-                    } else {
-                        // Для маленького размера - только основные кнопки
-                        Row(
-                            modifier = GlanceModifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(8.dp)
-                                    .clickable { /* Логика кнопки 1 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "1",
-                                    style = TextStyle(
-                                        fontSize = 18.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(3.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(8.dp)
-                                    .clickable { /* Логика кнопки 2 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "2",
-                                    style = TextStyle(
-                                        fontSize = 18.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
-
-                            Spacer(modifier = GlanceModifier.width(3.dp))
-
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(8.dp)
-                                    .clickable { /* Логика кнопки 3 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "3",
-                                    style = TextStyle(
-                                        fontSize = 18.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
-                                )
-                            }
+                            )
                         }
 
-                        Spacer(modifier = GlanceModifier.height(5.dp))
+                        Spacer(modifier = GlanceModifier.width(5.dp))
 
-                        Row(
-                            modifier = GlanceModifier.fillMaxWidth(),
-                            horizontalAlignment = Alignment.CenterHorizontally
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress5Button>()),
+                            contentAlignment = Alignment.Center
                         ) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(8.dp)
-                                    .clickable { /* Логика кнопки 4 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "4",
-                                    style = TextStyle(
-                                        fontSize = 18.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                            Text(
+                                text = "5",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
+                            )
+                        }
 
-                            Spacer(modifier = GlanceModifier.width(3.dp))
+                        Spacer(modifier = GlanceModifier.width(5.dp))
 
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(8.dp)
-                                    .clickable { /* Логика кнопки 5 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "5",
-                                    style = TextStyle(
-                                        fontSize = 18.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress6Button>()),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "6",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
+                            )
+                        }
+                    }
 
-                            Spacer(modifier = GlanceModifier.width(3.dp))
+                    Spacer(modifier = GlanceModifier.height(5.dp))
 
-                            Box(
-                                modifier = GlanceModifier
-                                    .background(ColorProvider(Color(0x80FFFFFF)))
-                                    .padding(8.dp)
-                                    .clickable { /* Логика кнопки 6 */ },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Text(
-                                    text = "6",
-                                    style = TextStyle(
-                                        fontSize = 18.sp,
-                                        color = ColorProvider(Color.Black)
-                                    )
+                    // Третий ряд кнопок
+                    Row(
+                        modifier = GlanceModifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress1Button>()),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "1",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
                                 )
-                            }
+                            )
+                        }
+
+                        Spacer(modifier = GlanceModifier.width(5.dp))
+
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress2Button>()),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "2",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
+                                )
+                            )
+                        }
+
+                        Spacer(modifier = GlanceModifier.width(5.dp))
+
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPress3Button>()),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "3",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
+                                )
+                            )
+                        }
+                    }
+
+                    Spacer(modifier = GlanceModifier.height(5.dp))
+
+                    // Четвертый ряд кнопок
+                    Row(
+                        modifier = GlanceModifier.fillMaxWidth(),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Spacer(modifier = GlanceModifier.width(5.dp))
+
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPressEqualsButton>()),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "=",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
+                                )
+                            )
+                        }
+
+                        Spacer(modifier = GlanceModifier.width(5.dp))
+
+                        Box(
+                            modifier = GlanceModifier
+                                .background(ColorProvider(Color(0x80FFFFFF)))
+                                .padding(10.dp)
+                                .clickable(onClick = actionRunCallback<CalculatorPressPlusButton>()),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = "+",
+                                style = TextStyle(
+                                    fontSize = 21.sp,
+                                    color = ColorProvider(Color.Black)
+                                )
+                            )
                         }
                     }
                 }
@@ -544,17 +329,10 @@ enum class CalculatorButton(val displayText: String) {
     DIGIT_6("6"),
     DIGIT_7("7"),
     DIGIT_8("8"),
-    DIGIT_9("9"),
-    DECIMAL_POINT("."),
-    ADD("+"),
-    SUBTRACT("-"),
-    MULTIPLY("×"),
-    DIVIDE("÷"),
-    EQUALS("="),
-    CLEAR("C")
+    DIGIT_9("9")
 }
 
-class CalculatorPressButton(val type: CalculatorButton) : ActionCallback {
+open class CalculatorPressButton(val type: CalculatorButton) : ActionCallback {
     override suspend fun onAction(
         context: Context,
         glanceId: GlanceId,
@@ -564,106 +342,26 @@ class CalculatorPressButton(val type: CalculatorButton) : ActionCallback {
         CoroutineScope(Dispatchers.IO).launch {
             updateAppWidgetState(context, glanceId) { prefs ->
                 val value = prefs[widgetCurrentValueKey] ?: "0"
-                prefs[widgetCurrentValueKey] = "$value ${type.displayText}"
-            }
-        }
-        CalculatorWidget().update(context, glanceId)
-    }
-}
-
-internal class CalculatorPress1Button : ActionCallback {
-
-    override suspend fun onAction(
-        context: Context,
-        glanceId: GlanceId,
-        parameters: ActionParameters
-    ) {
-        CoroutineScope(Dispatchers.IO).launch {
-            updateAppWidgetState(context, glanceId) { prefs ->
-                prefs[widgetCurrentValueKey] = "1"
+                val currentOperatorValue = prefs[widgetCurrentOperationKey] ?: ""
+                val newValue = if (value == "0" || currentOperatorValue.isEmpty()) {
+                    type.displayText
+                } else "$value ${type.displayText}"
+                prefs[widgetCurrentValueKey] = newValue
             }
             CalculatorWidget().update(context, glanceId)
         }
     }
 }
 
-internal class CalculatorPress2Button : ActionCallback {
-
-    override suspend fun onAction(
-        context: Context,
-        glanceId: GlanceId,
-        parameters: ActionParameters
-    ) {
-
-        CoroutineScope(Dispatchers.IO).launch {
-            updateAppWidgetState(context, glanceId) { prefs ->
-                val value: String = prefs[widgetCurrentValueKey] ?: "0"
-                val newValue = value + 2
-                prefs[widgetCurrentValueKey] = "$value 2"
-            }
-            CalculatorWidget().update(context, glanceId)
-        }
-    }
-}
-
-internal class CalculatorPress3Button : ActionCallback {
-
-    override suspend fun onAction(
-        context: Context,
-        glanceId: GlanceId,
-        parameters: ActionParameters
-    ) {
-
-        CoroutineScope(Dispatchers.IO).launch {
-            updateAppWidgetState(context, glanceId) { prefs ->
-                val value: String = prefs[widgetCurrentValueKey] ?: "0"
-                val newValue = value + 2
-                prefs[widgetCurrentValueKey] = "$value 3"
-            }
-            CalculatorWidget().update(context, glanceId)
-        }
-
-    }
-}
-
-internal class CalculatorPress4Button : ActionCallback {
-
-    override suspend fun onAction(
-        context: Context,
-        glanceId: GlanceId,
-        parameters: ActionParameters
-    ) {
-
-        CoroutineScope(Dispatchers.IO).launch {
-            updateAppWidgetState(context, glanceId) { prefs ->
-                val value: String = prefs[widgetCurrentValueKey] ?: "0"
-                val newValue = value + 2
-                prefs[widgetCurrentValueKey] = "$value 4"
-            }
-            CalculatorWidget().update(context, glanceId)
-        }
-
-    }
-}
-
-internal class CalculatorPress5Button : ActionCallback {
-
-    override suspend fun onAction(
-        context: Context,
-        glanceId: GlanceId,
-        parameters: ActionParameters
-    ) {
-
-        CoroutineScope(Dispatchers.IO).launch {
-            updateAppWidgetState(context, glanceId) { prefs ->
-                val value: String = prefs[widgetCurrentValueKey] ?: "0"
-                val newValue = value + 2
-                prefs[widgetCurrentValueKey] = "$value 5"
-            }
-            CalculatorWidget().update(context, glanceId)
-        }
-    }
-}
+internal class CalculatorPress1Button : CalculatorPressButton(CalculatorButton.DIGIT_1)
+internal class CalculatorPress2Button : CalculatorPressButton(CalculatorButton.DIGIT_2)
+internal class CalculatorPress3Button : CalculatorPressButton(CalculatorButton.DIGIT_3)
+internal class CalculatorPress4Button : CalculatorPressButton(CalculatorButton.DIGIT_4)
+internal class CalculatorPress5Button : CalculatorPressButton(CalculatorButton.DIGIT_5)
+internal class CalculatorPress6Button : CalculatorPressButton(CalculatorButton.DIGIT_6)
+internal class CalculatorPress7Button : CalculatorPressButton(CalculatorButton.DIGIT_7)
+internal class CalculatorPress8Button : CalculatorPressButton(CalculatorButton.DIGIT_8)
+internal class CalculatorPress9Button : CalculatorPressButton(CalculatorButton.DIGIT_9)
 
 internal class CalculatorPressPlusButton : ActionCallback {
 
@@ -697,23 +395,18 @@ internal class CalculatorPressEqualsButton : ActionCallback {
             updateAppWidgetState(context, glanceId) { prefs ->
                 val value: String = prefs[widgetCurrentValueKey] ?: "0"
                 if (value != "0") {
-                    val currentOperator = prefs[widgetCurrentValueKey]
-                    currentOperator?.let {
+                    val currentOperator = prefs[widgetCurrentOperationKey] ?: ""
+                   if(currentOperator.isNotEmpty()){
                         val numbers = value.split(" + ").map { it.toInt() }
                         prefs[widgetCurrentValueKey] = numbers.sum().toString()
+                        prefs[widgetCurrentOperationKey] = ""
                     }
                 }
             }
             CalculatorWidget().update(context, glanceId)
         }
-
     }
 }
 
-
 val widgetCurrentValueKey = stringPreferencesKey("sum")
 val widgetCurrentOperationKey = stringPreferencesKey("operation")
-
-internal enum class CalculatorStateKeyName(val value: String) {
-    SUM("sum")
-}
