@@ -1,43 +1,41 @@
 package com.example.myapplication
 
 import android.content.Context
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
+import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.background
+import androidx.glance.currentState
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
-import androidx.glance.unit.ColorProvider
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.glance.ImageProvider
-import androidx.glance.LocalSize
-import androidx.glance.appwidget.SizeMode
-import androidx.glance.appwidget.state.updateAppWidgetState
-import androidx.glance.currentState
-import androidx.glance.layout.Column
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
 import androidx.glance.layout.padding
-import androidx.glance.layout.width
+import androidx.glance.text.Text
+import androidx.glance.text.TextStyle
+import androidx.glance.unit.ColorProvider
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class HelloWidget : GlanceAppWidget() {
+
+    private val coroutineScope = CoroutineScope(Dispatchers.IO)
+    private var updateJob: Job? = null
 
     companion object {
         private val SMALL = DpSize(100.dp, 100.dp)
@@ -49,10 +47,11 @@ class HelloWidget : GlanceAppWidget() {
         setOf(SMALL, MEDIUM, BIG)
     )
 
-    override suspend fun provideGlance(context: Context, id: GlanceId) {
-        CoroutineScope(Dispatchers.IO).launch {
+    private fun updateAnimation(frequency: Long, context: Context, id: GlanceId) {
+        updateJob?.cancel()
+        updateJob = coroutineScope.launch {
             while (true) {
-                delay(150) // Медленнее для предотвращения мерцания
+                delay(frequency) // Медленнее для предотвращения мерцания
                 updateAppWidgetState(context, id) { prefs ->
                     val state = prefs[widgetAnimationStateValueKey] ?: 0
                     val currentState = (state + 1) % 60 // Много состояний для плавности
@@ -61,9 +60,14 @@ class HelloWidget : GlanceAppWidget() {
                 this@HelloWidget.update(context, id)
             }
         }
+    }
+
+    override suspend fun provideGlance(context: Context, id: GlanceId) {
         provideContent {
             GlanceTheme {
                 val preferences = currentState<Preferences>()
+                val animationFrequency = preferences[widgetSettingsValueKey] ?: 150L
+                updateAnimation(animationFrequency, context, id)
                 val animationState = preferences[widgetAnimationStateValueKey] ?: 0
 
                 // Базовые цвета для интерполяции
@@ -130,12 +134,12 @@ class HelloWidget : GlanceAppWidget() {
     private fun lerp(start: Float, end: Float, ratio: Float): Float {
         return start + (end - start) * ratio
     }
+}
 
-    val widgetAnimationStateValueKey = intPreferencesKey("animation")
-//val widgetCurrentOperationKey = stringPreferencesKey("operation")
+val widgetAnimationStateValueKey = intPreferencesKey("animation")
+val widgetSettingsValueKey = longPreferencesKey("settings")
 
 
-    class HelloWidgetReceiver : GlanceAppWidgetReceiver() {
-        override val glanceAppWidget: GlanceAppWidget = HelloWidget()
-    }
+class HelloWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = HelloWidget()
 }
